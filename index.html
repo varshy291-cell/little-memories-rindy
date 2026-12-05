@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Scrapbook for Rindy ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Patrick+Hand&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+  --pink:#e9a9bb;
+  --soft:#f8dce4;
+  --paper:#fffaf0;
+  --ink:#72545b;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 20% 20%,#f9dce7 0,transparent 35%),
+    radial-gradient(circle at 80% 80%,#e9cbd8 0,transparent 40%),
+    #f4dce4;
+  font-family:'Quicksand',sans-serif;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-x:hidden;
+  padding:25px 12px;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+
+.wrapper{
+  width:min(100%,900px);
+  position:relative;
+  z-index:1;
+}
+
+.heading{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.heading small{
+  font-size:11px;
+  letter-spacing:4px;
+  color:#a36f80;
+}
+
+.heading h1{
+  font-family:'Caveat',cursive;
+  font-size:clamp(35px,7vw,55px);
+  margin:5px 0;
+  color:#a65e79;
+  font-weight:700;
+}
+
+.heading p{
+  font-size:12px;
+  margin:0;
+  opacity:.7;
+}
+
+.book{
+  width:100%;
+  height:570px;
+  max-height:75vh;
+  min-height:480px;
+  position:relative;
+  perspective:1800px;
+  filter:drop-shadow(0 20px 20px #9c647455);
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,#eadfcf 0,#fffaf0 3%,#fffaf0 97%,#eadfcf 100%);
+  border-radius:5px 13px 13px 5px;
+  overflow:hidden;
+  transform-origin:left center;
+  backface-visibility:hidden;
+  box-shadow:
+    inset 7px 0 10px #a78b7430,
+    inset -3px 0 5px #d9c9b3,
+    0 2px 5px #9a788040;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.page.active{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  z-index:2;
+}
+
+.page.turning{
+  z-index:10;
+  visibility:visible;
+  opacity:1;
+  pointer-events:none;
+  animation:curlForward 1s cubic-bezier(.65,.05,.25,1) forwards;
+}
+
+.page.turning.back{
+  animation:curlBackward 1s cubic-bezier(.65,.05,.25,1) forwards;
+}
+
+@keyframes curlForward{
+  0%{
+    transform:rotateY(0deg) skewY(0deg);
+    filter:brightness(1);
+    border-radius:5px 13px 13px 5px;
+  }
+  30%{
+    transform:rotateY(-28deg) skewY(-1deg) translateX(-8px);
+    filter:brightness(.94);
+  }
+  55%{
+    transform:rotateY(-105deg) skewY(2deg) translateX(-15px);
+    filter:brightness(.77);
+    border-radius:3px 45% 45% 3px;
+  }
+  75%{
+    transform:rotateY(-155deg) skewY(1deg);
+    filter:brightness(.88);
+  }
+  100%{
+    transform:rotateY(-180deg);
+    filter:brightness(1);
+    visibility:hidden;
+  }
+}
+
+@keyframes curlBackward{
+  0%{
+    transform:rotateY(180deg);
+    filter:brightness(.85);
+  }
+  35%{
+    transform:rotateY(115deg) skewY(-2deg);
+    filter:brightness(.78);
+  }
+  65%{
+    transform:rotateY(35deg) skewY(1deg);
+    filter:brightness(.93);
+  }
+  100%{
+    transform:rotateY(0deg);
+    filter:brightness(1);
+  }
+}
+
+/* efek lipatan kertas */
+.page:after{
+  content:"";
+  position:absolute;
+  z-index:20;
+  top:0;
+  right:0;
+  height:100%;
+  width:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,
+    transparent,
+    #8c657033 45%,
+    #fff8e8 50%,
+    #b18c8c55 53%,
+    transparent);
+  opacity:0;
+}
+
+.page.turning:after{
+  width:100%;
+  opacity:1;
+}
+
+.paper-content{
+  position:relative;
+  height:100%;
+  padding:27px 30px;
+  background-image:repeating-linear-gradient(
+    transparent 0px,
+    transparent 27px,
+    #e8cbd044 28px
+  );
+}
+
+.paper-content:before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:19px;
+  width:1px;
+  background:#e6aebd88;
+}
+
+.page-number{
+  position:absolute;
+  bottom:15px;
+  right:25px;
+  font-family:'Caveat',cursive;
+  font-size:17px;
+  color:#b28b91;
+}
+
+.page-title{
+  font-family:'Caveat',cursive;
+  font-size:32px;
+  color:#b66d83;
+  text-align:center;
+  margin:0 0 4px;
+}
+
+.page-subtitle{
+  text-align:center;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:14px;
+  color:#b38b91;
+}
+
+/* kolase */
+.collage{
+  position:relative;
+  height:calc(100% - 105px);
+  min-height:320px;
+}
+
+.photo{
+  position:absolute;
+  background:#fff;
+  padding:7px 7px 24px;
+  box-shadow:0 4px 10px #79565b33;
+  width:29%;
+  height:42%;
+  transform:rotate(var(--r));
+  transition:transform .25s;
+}
+
+.photo:hover{
+  transform:rotate(0deg) scale(1.05);
+  z-index:5;
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  background:#f1dce1;
+}
+
+.photo:after{
+  content:"";
+  position:absolute;
+  width:52px;
+  height:15px;
+  background:#edc0c5b8;
+  top:-7px;
+  left:calc(50% - 26px);
+  transform:rotate(-5deg);
+}
+
+.photo span{
+  position:absolute;
+  bottom:4px;
+  left:0;
+  width:100%;
+  text-align:center;
+  font-family:'Caveat',cursive;
+  font-size:15px;
+  color:#96727a;
+}
+
+.note{
+  position:absolute;
+  width:30%;
+  padding:10px;
+  background:#f9e8a9;
+  box-shadow:2px 4px 7px #806b5230;
+  font-family:'Patrick Hand',cursive;
+  font-size:15px;
+  line-height:1.2;
+  text-align:center;
+  transform:rotate(var(--r));
+}
+
+.sticker{
+  position:absolute;
+  font-size:28px;
+  filter:drop-shadow(1px 2px 1px #aa798044);
+}
+
+.torn{
+  position:absolute;
+  background:#f4d8df;
+  padding:8px 13px;
+  font-family:'Caveat',cursive;
+  font-size:19px;
+  transform:rotate(-4deg);
+  box-shadow:2px 3px 5px #97747a33;
+}
+
+.washi{
+  position:absolute;
+  height:18px;
+  width:80px;
+  background:repeating-linear-gradient(45deg,#e9a9bbaa 0 5px,#f8dce4bb 5px 10px);
+  opacity:.85;
+}
+
+.controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  margin-top:20px;
+}
+
+.controls button,.music-button{
+  border:1px solid #d9a8b8;
+  background:#fff7f5;
+  color:#9c6577;
+  padding:11px 20px;
+  border-radius:30px;
+  font-family:'Quicksand',sans-serif;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.controls button:hover,.music-button:hover{
+  background:#eab8c8;
+  color:white;
+  transform:translateY(-2px);
+}
+
+.controls button:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.counter{
+  font-size:12px;
+  color:#986e7a;
+  min-width:45px;
+  text-align:center;
+}
+
+.bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:14px;
+  gap:10px;
+}
+
+.music-button{
+  padding:8px 14px;
+  font-size:11px;
+}
+
+.hint{
+  font-size:10px;
+  opacity:.65;
+}
+
+@media(max-width:600px){
+  .book{
+    height:570px;
+    min-height:470px;
+    max-height:72vh;
+  }
+  .paper-content{
+    padding:23px 20px;
+  }
+  .paper-content:before{left:13px}
+  .page-title{font-size:27px}
+  .page-subtitle{font-size:8px}
+  .photo{
+    width:31%;
+    height:39%;
+    padding:5px 5px 20px;
+  }
+  .photo span{font-size:12px}
+  .note{
+    font-size:12px;
+    padding:7px;
+  }
+  .sticker{font-size:22px}
+  .torn{font-size:16px}
+  .controls button{padding:10px 15px;font-size:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .page.turning,.page.turning.back{animation-duration:.01ms}
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+  <header class="heading">
+    <small>A COLLECTION OF LITTLE MEMORIES</small>
+    <h1>Our Little Scrapbook ♡</h1>
+    <p>a tiny book filled with moments worth keeping</p>
+  </header>
+
+  <main class="book" id="book"></main>
+
+  <div class="controls">
+    <button id="prev" onclick="changePage(-1)" disabled>← Previous</button>
+    <span class="counter" id="counter">01 / 10</span>
+    <button id="next" onclick="changePage(1)">Next →</button>
+  </div>
+
+  <div class="bottom">
+    <button class="music-button" onclick="toggleMusic()" id="musicBtn">♫ Play music</button>
+    <span class="hint">turn the page to see another memory ♡</span>
+  </div>
+
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const book = document.getElementById("book");
+
+const pages = [
+{
+ title:"A little beginning ♡",
+ subtitle:"SOME STORIES START WITH A SIMPLE HELLO",
+ note:"Every little moment has its own place in this book.",
+ caption:"the beginning"
+},
+{
+ title:"Little moments",
+ subtitle:"THE THINGS THAT MAKE US SMILE",
+ note:"Sometimes the smallest things become our favorite memories.",
+ caption:"little things"
+},
+{
+ title:"A day to remember",
+ subtitle:"SOME DAYS DESERVE TO BE KEPT",
+ note:"I hope you remember these moments with a smile.",
+ caption:"that day"
+},
+{
+ title:"The silly side",
+ subtitle:"LAUGHTER IS A KIND OF MEMORY TOO",
+ note:"Not everything has to be perfect to be memorable.",
+ caption:"silly us"
+},
+{
+ title:"Collected memories",
+ subtitle:"A FEW PIECES OF OUR STORY",
+ note:"If memories were photographs, I'd keep these close.",
+ caption:"one of these days"
+},
+{
+ title:"A little happiness",
+ subtitle:"THE KIND THAT COMES WITHOUT WARNING",
+ note:"May there always be little reasons to feel happy.",
+ caption:"happy moments"
+},
+{
+ title:"Time goes by",
+ subtitle:"BUT SOME THINGS ARE WORTH KEEPING",
+ note:"Days pass, but the good memories can stay.",
+ caption:"another chapter"
+},
+{
+ title:"For you",
+ subtitle:"A PAGE MADE WITH A LITTLE EXTRA CARE",
+ note:"I hope life gives you more beautiful days ahead.",
+ caption:"just for you"
+},
+{
+ title:"Keep these close",
+ subtitle:"A COLLECTION OF MOMENTS",
+ note:"Thank you for being part of these little memories.",
+ caption:"thank you"
+},
+{
+ title:"The last page",
+ subtitle:"BUT NOT THE END OF THE STORY",
+ note:"Happy birthday, Rindy. Keep making beautiful memories. ♡",
+ caption:"with love"
+}
+];
+
+let current = 0;
+let busy = false;
+
+function createPage(data,index){
+ const page = document.createElement("section");
+ page.className = "page" + (index===0 ? " active" : "");
+
+ const content = document.createElement("div");
+ content.className = "paper-content";
+
+ const title = document.createElement("h2");
+ title.className = "page-title";
+ title.textContent = data.title;
+
+ const subtitle = document.createElement("div");
+ subtitle.className = "page-subtitle";
+ subtitle.textContent = data.subtitle;
+
+ const collage = document.createElement("div");
+ collage.className = "collage";
+
+ // 6 foto dengan komposisi kolase yang berubah di setiap halaman
+ const layouts = [
+  [[4,3,0],[37,1,3],[70,5,-3],[8,52,-4],[40,51,4],[72,53,-2]],
+  [[7,2,-3],[39,8,4],[70,1,-5],[5,52,3],[38,49,-3],[71,53,4]],
+  [[3,5,4],[37,1,-4],[69,7,3],[9,52,-3],[42,53,4],[73,48,-4]],
+  [[6,1,-5],[39,5,3],[72,1,-3],[4,52,4],[38,49,-4],[71,53,3]],
+  [[3,5,3],[37,2,-3],[70,6,4],[8,51,-4],[42,53,3],[74,50,-3]]
+ ];
+
+ const layout = layouts[index % layouts.length];
+
+ for(let i=0;i<6;i++){
+   const photoNumber = index*6+i+1;
+   const [x,y,r] = layout[i];
+
+   const frame = document.createElement("div");
+   frame.className = "photo";
+   frame.style.left = x+"%";
+   frame.style.top = y+"%";
+   frame.style.setProperty("--r",r+"deg");
+
+   const img = document.createElement("img");
+   img.src = "foto/"+photoNumber+".jpg";
+   img.alt = "Memory "+photoNumber;
+   img.loading = "lazy";
+
+   const label = document.createElement("span");
+   label.textContent = data.caption;
+
+   frame.appendChild(img);
+   frame.appendChild(label);
+   collage.appendChild(frame);
+ }
+
+ const note = document.createElement("div");
+ note.className = "note";
+ note.textContent = data.note;
+ note.style.left = (index%2===0 ? "34%" : "35%");
+ note.style.top = "43%";
+ note.style.setProperty("--r",index%2===0 ? "3deg" : "-3deg");
+
+ const sticker1 = document.createElement("div");
+ sticker1.className = "sticker";
+ sticker1.textContent = "♡";
+ sticker1.style.left = "2%";
+ sticker1.style.top = "43%";
+
+ const sticker2 = document.createElement("div");
+ sticker2.className = "sticker";
+ sticker2.textContent = "✿";
+ sticker2.style.right = "3%";
+ sticker2.style.top = "39%";
+
+ const torn = document.createElement("div");
+ torn.className = "torn";
+ torn.textContent = index===9 ? "the end...?" : "little memories";
+ torn.style.bottom = "3%";
+ torn.style.left = "35%";
+
+ const tape = document.createElement("div");
+ tape.className = "washi";
+ tape.style.top = "5px";
+ tape.style.right = "8%";
+ tape.style.transform = "rotate(8deg)";
+
+ const number = document.createElement("div");
+ number.className = "page-number";
+ number.textContent = "♡ "+String(index+1).padStart(2,"0");
+
+ content.append(title,subtitle,collage,note,sticker1,sticker2,torn,tape,number);
+ page.appendChild(content);
+ return page;
+}
+
+pages.forEach((data,index)=>{
+ book.appendChild(createPage(data,index));
+});
+
+function changePage(direction){
+ if(busy) return;
+
+ const next = current+direction;
+ if(next<0 || next>=pages.length) return;
+
+ busy = true;
+
+ const oldPage = book.children[current];
+ const newPage = book.children[next];
+
+ newPage.classList.add("active");
+
+ if(direction===1){
+   oldPage.classList.add("turning");
+ }else{
+   oldPage.classList.add("turning","back");
+   newPage.style.transform="rotateY(180deg)";
+   newPage.style.zIndex="5";
+   requestAnimationFrame(()=>{
+     newPage.style.transition="transform 1s cubic-bezier(.65,.05,.25,1)";
+     newPage.style.transform="rotateY(0deg)";
+   });
+ }
+
+ setTimeout(()=>{
+   oldPage.classList.remove("active","turning","back");
+   oldPage.style.transform="";
+   oldPage.style.transition="";
+
+   newPage.classList.add("active");
+   newPage.style.transform="";
+   newPage.style.transition="";
+   newPage.style.zIndex="";
+
+   current=next;
+   updateControls();
+   busy=false;
+ },1000);
+}
+
+function updateControls(){
+ document.getElementById("counter").textContent =
+  String(current+1).padStart(2,"0")+" / "+pages.length;
+
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").disabled=current===pages.length-1;
+}
+
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+
+function toggleMusic(){
+ if(music.paused){
+   music.play().then(()=>{
+     musicBtn.textContent="♫ Pause music";
+   }).catch(()=>{
+     musicBtn.textContent="♫ Try again";
+   });
+ }else{
+   music.pause();
+   musicBtn.textContent="♫ Play music";
+ }
+}
+
+// Navigasi keyboard
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight") changePage(1);
+ if(e.key==="ArrowLeft") changePage(-1);
+});
+
+// Swipe HP
+let touchStart=0;
+book.addEventListener("touchstart",e=>{
+ touchStart=e.changedTouches[0].screenX;
+},{passive:true});
+
+book.addEventListener("touchend",e=>{
+ const diff=e.changedTouches[0].screenX-touchStart;
+ if(Math.abs(diff)>60){
+   changePage(diff<0 ? 1 : -1);
+ }
+},{passive:true});
+
+</script>
+</body>
+  </html>
+                                                              
